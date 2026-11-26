@@ -101,7 +101,7 @@ const UserPage = ({ onDataProcessed }) => {
 
 
   useEffect(() => {
-    if (user.type === "student") {
+    if (user?.type === "student") {
       const getTimelines = async () => {
         const user_id = user.id;
         try {
@@ -191,222 +191,101 @@ const UserPage = ({ onDataProcessed }) => {
     return null;
   }
 
+  const initials = (user.fullname || 'User').trim().split(/\s+/)
+      .slice(0, 2).map((word) => word[0]).join('').toUpperCase();
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.7 }}
-    >
-      <div className="container-fluid">
-        <div className="row vh-100">
-          <div className="col-12 col-md-4 d-flex flex-column align-items-center text-center mx-auto">
-            <h2 className="mb-4">My Profile</h2>
-            <div className="profile-container d-flex">
-              <div className="max-w-sm w-full">
-                {' '}
-                {/* Changed from max-w-xs to max-w-sm */}
-                <div className="bg-white shadow-xl rounded-lg py-4">
-                  {' '}
-                  {/* Increased padding */}
-                  <div className="photo-wrapper p-3">
-                    {' '}
-                    {/* Increased padding */}
-                    <img
-                      className="w-40 h-40 rounded-full mx-auto"
-                      src="https://www.svgrepo.com/download/374554/avatar-loading.svg" //replace when upload available
-                      alt="Profile Avatar"
-                    />
-                  </div>
-                  <div className="p-3">
-                    {' '}
-                    {/* Increased padding */}
-                    <h3 className="text-center text-2xl text-gray-900 font-medium leading-8">
-                      {' '}
-                      {/* Increased text size */}
-                      {user.fullname || 'Full Name'}
-                    </h3>
-                    <div className="text-center text-gray-400 text-sm font-semibold">
-                      {' '}
-                      {/* Increased text size */}
-                      <p>{user.type || 'User'}</p>
-                    </div>
-                    <table className="text-sm my-4">
-                      <tbody>
-                        <tr>
-                          <td className="px-3 py-2 text-gray-500 font-semibold">
-                            Full Name
-                          </td>
-                          <td className="px-3 py-2">
-                            {user.fullname || 'NULL'}
-                          </td>
-                        </tr>
-                        <tr>
-                          <td className="px-3 py-2 text-gray-500 font-semibold">
-                            Email
-                          </td>
-                          <td className="px-3 py-2">
-                            {user.email || 'NULL'}
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
+      <motion.div className="user-dashboard"
+                  initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+        <div className="ud-shell">
+          <header className="ud-welcome">
+            <h1>Welcome back, {user.fullname || 'Student'}!</h1>
+            <p>Manage your profile and plan your academic journey.</p>
+          </header>
+          <div className="ud-layout">
+            <aside className="ud-card ud-profile">
+              <h2>My Profile</h2>
+              <div className="ud-identity">
+                <div className="ud-avatar" aria-hidden="true">{initials}</div>
+                <h3>{user.fullname || 'User'}</h3>
+                <span className="ud-role">{user.type || 'User'}</span>
+              </div>
+              <dl className="ud-details">
+                {userInfo.map(({ title, value }) => (
+                    <div key={title}><dt>{title}</dt><dd>{value}</dd></div>
+                ))}
+              </dl>
+            </aside>
+            <section className="ud-main">
+              <div className="ud-stats">
+                <div className="ud-card ud-stat">
+                  <span>Saved timelines</span><strong>{userTimelines.length}</strong>
+                </div>
+                <div className="ud-card ud-stat">
+                  <span>Last activity</span><strong>{userTimelines.length ? moment(userTimelines[0].last_modified).format('MMM DD, YYYY') : 'No activity yet'}</strong>
                 </div>
               </div>
-              {/* Separator Line */}
-              <div className="separator-line"></div>
-            </div>
+              <section className="ud-card ud-timelines">
+                <div className="ud-section-header">
+                  <div><h2>My Timelines</h2><p>View and manage your academic plans.</p></div>
+                  <Link to="/timeline_initial" className="ud-add">+ New timeline</Link>
+                </div>
+                {userTimelines.length === 0 ? (
+                    <div className="ud-empty"><h3>No timelines yet</h3><p>Create your first academic plan to get started.</p></div>
+                ) : (
+                    <div className="ud-list">
+                      {userTimelines.map((obj) => (
+                          <div className="ud-timeline" key={obj.id}>
+                            <button type="button" className="ud-open" onClick={() => handleTimelineClick(obj)}>
+                        <span className="ud-calendar" aria-hidden="true">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3"/></svg>
+                        </span>
+                              <span className="ud-timeline-info"><strong>{obj.name}</strong><small>Updated {moment(obj.last_modified).format('MMM DD, YYYY h:mm A')}</small></span>
+                              <span className="ud-arrow" aria-hidden="true">›</span>
+                            </button>
+                            <button type="button" className="ud-delete" aria-label={`Delete ${obj.name}`} onClick={() => handleDeleteClick(obj)}><TrashLogo size={21} /></button>
+                          </div>
+                      ))}
+                    </div>
+                )}
+              </section>
+            </section>
           </div>
-          {/* Right Side - My Timelines (Unchanged) */}
-          <div className="col-12 col-md-6 d-flex flex-column text-center mx-auto mt-3 mt-md-0">
-            <h2 className="mb-5">My Timelines</h2>
-            {userTimelines.length === 0 ? (
-              <Link to="/timeline_initial">
-                <p>
-                  You haven't saved any timelines yet, click here to start now!
+          {/* Delete Confirm Modal */}
+          <DeleteModal open={showModal} onClose={() => setShowModal(false)}>
+            <div className="tw-text-center tw-w-56">
+              <TrashLogo size={56} className="tw-mx-auto tw-text-red-500" />
+              <div className="tw-mx-auto tw-my-4 tw-w-48">
+                <h3 className="tw-text-lg tw-font-black tw-text-gray-800">
+                  Confirm Delete
+                </h3>
+                <p className="tw-text-sm tw-text-gray-500">
+                  Are you sure you want to delete "{timelineToDelete?.name}"?
                 </p>
-              </Link>
-            ) : (
-              <div className="list-group">
-                {userTimelines.map((obj) => (
-                  <div
-                    key={obj.id}
-                    className="timeline-box d-flex align-items-center justify-content-between"
-                  >
-                    <span
-                      className="timeline-link"
-                      onClick={() => handleTimelineClick(obj)}
-                    >
-                      <span className="timeline-text">{obj.name}</span>
-                      <span className="timeline-text">
-                        Last Modified:{' '}
-                        {moment(obj.last_modified).format(
-                          'MMM DD, YYYY h:mm A',
-                        )}
-                      </span>
-                    </span>
-                    <button
-                      onClick={() => handleDeleteClick(obj)}
-                      className="timeline-delete btn btn-lg p-0 border-0 bg-transparent"
-                    >
-                      <TrashLogo size={25} className="me-1 text-danger" />{' '}
-                      {/* Added text-danger for red icon */}
-                    </button>
-                  </div>
-                ))}
-                {/* Add New Timeline Button */}
-                <Link to="/timeline_initial" className="timeline-add">
-                  <span className="timeline-text">+</span>
-                </Link>
               </div>
-            )}
-          </div>
+              <div className="tw-flex tw-gap-4">
+                <button
+                    className="btn btn-danger tw-w-full"
+                    onClick={() => {
+                      handleDelete(timelineToDelete?.id);
+                      setShowModal(false);
+                    }}
+                >
+                  Delete
+                </button>
+                <button
+                    className="btn btn-light tw-w-full"
+                    onClick={() => setShowModal(false)}
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </DeleteModal>
         </div>
-
-        {/* Delete Confirm Modal */}
-        <DeleteModal open={showModal} onClose={() => setShowModal(false)}>
-          <div className="tw-text-center tw-w-56">
-            <TrashLogo size={56} className="tw-mx-auto tw-text-red-500" />
-            <div className="tw-mx-auto tw-my-4 tw-w-48">
-              <h3 className="tw-text-lg tw-font-black tw-text-gray-800">
-                Confirm Delete
-              </h3>
-              <p className="tw-text-sm tw-text-gray-500">
-                Are you sure you want to delete "{timelineToDelete?.name}"?
-              </p>
-            </div>
-            <div className="tw-flex tw-gap-4">
-              <button
-                className="btn btn-danger tw-w-full"
-                onClick={() => {
-                  handleDelete(timelineToDelete?.id);
-                  setShowModal(false);
-                }}
-              >
-                Delete
-              </button>
-              <button
-                className="btn btn-light tw-w-full"
-                onClick={() => setShowModal(false)}
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </DeleteModal>
-      </div>
-    </motion.div>
+      </motion.div>
   );
 };
 
 export default UserPage;
-
-
-
-
-//! Commented out edit modde code
-/*useEffect(() => {
-  if (userInfo) {
-    setEditedUserInfo(userInfo.map((item) => item.value));
-  }
-}, [userInfo]);*/
-
-/*const startEditing = () => {
-  setIsEditing(true);
-};*/
-
-/*const cancelEditing = () => {
-  setEditedUserInfo(userInfo.map((item) => item.value));
-  setIsEditing(false);
-};*/
-
-/*const saveChanges = async () => {
-  // add way to save changes here
-  const updatedInfo = userInfo.map((item, index) => ({
-    ...item,
-    value: editedUserInfo[index],
-  }));
-  try {
-    // Construct the payload
-    const payload = {
-      id: user.id,
-      fullname: updatedInfo[0].value,
-      email: updatedInfo[1].value,
-      type: user.type,
-    };
-
-    // Make the POST request to update user info
-    const response = await fetch(
-      `${process.env.REACT_APP_SERVER}/appUser/update`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      }
-    );
-
-    if (response.ok) {
-      console.log("User info updated successfully!");
-      setUserInfo(updatedInfo);
-      setIsEditing(false);
-    } else {
-      const errorData = await response.json();
-      console.error("Failed to update user info.", errorData);
-      setIsEditing(false);
-    }
-  } catch (error) {
-    console.error("Error updating user info:", error);
-    setIsEditing(false);
-  }
-};*/
-
-
-//! Commented out edit modde code
-/*const handleInputChange = (e, index) => {
-  const updatedValues = [...editedUserInfo];
-  updatedValues[index] = e.target.value;
-  setEditedUserInfo(updatedValues);
-};*/
