@@ -9,6 +9,7 @@ import { motion } from 'framer-motion';
 
 // === Updated imports for your custom modal & trash icon ===
 import DeleteModal from '../components/DeleteModal';
+import ProfilePictureModal from '../components/ProfilePictureModal';
 import TrashLogo from '../icons/trashlogo'; // Adjust path if needed
 import { UserPageError } from '../middleware/SentryErrors';
 
@@ -207,7 +208,7 @@ const UserPage = ({ onDataProcessed }) => {
             <aside className="ud-card ud-profile">
               <h2>My Profile</h2>
               <div className="ud-identity">
-                <div className="ud-avatar" aria-hidden="true">{initials}</div>
+                <ProfilePictureModal key={user.id} initials={initials} />
                 <h3>{user.fullname || 'User'}</h3>
                 <span className="ud-role">{user.type || 'User'}</span>
               </div>
