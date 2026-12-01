@@ -1,0 +1,126 @@
+.user-dashboard button.ud-avatar {
+    position:relative;
+    border:2px solid transparent;
+    padding:0;
+    cursor:pointer;
+    transition:border-color .2s,
+    transform .2s;
+}
+
+
+.user-dashboard button.ud-avatar:hover {
+    border-color:#912338;
+
+    transform:scale(1.04);
+}
+.user-dashboard .ud-avatar img,.pp-preview img {
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+}
+.user-dashboard .ud-avatar-camera {
+    position:absolute;
+    bottom:-3px;
+    right:-3px;
+    width:28px;
+    height:28px;
+    background:#912338;
+    color:white;
+    border:2px solid white;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+}
+
+.pp-modal {
+    position:fixed;
+    inset:0;
+    margin:auto;
+    padding:0;
+    border:0;
+    border-radius:16px;
+    width:min(380px,calc(100% - 32px));
+    max-height:90vh;
+    box-shadow:0 20px 60px #17203333;
+    background:white;
+    color:#172033;
+}
+.pp-modal::backdrop {
+    background:#17203399;
+}
+.pp-content {
+    padding:24px;
+    display:grid;
+    gap:12px;
+    text-align:center;
+}
+
+.pp-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    text-align:left;
+}
+.pp-heading h2 {
+    font-size:19px;
+    margin:0;
+}
+.pp-close {
+    border:0;
+    background:none;
+    color:#64748b;
+    cursor:pointer;
+}
+
+.pp-preview {
+    display:grid;
+    place-items:center;
+    width:108px;
+    height:108px;
+    margin:8px auto;
+    border-radius:50%;
+    background:#f6e8ec;
+    color:#912338;
+    font-size:32px;
+    font-weight:700;
+    overflow:hidden;
+}
+
+
+.pp-content p,.pp-content small {
+    font-size:13px;
+    color:#64748b;
+    margin:0;
+}
+.pp-content button:not(.pp-close) {
+    padding:11px;
+    border:1px solid #e4e7ec;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;}
+
+.pp-content .pp-primary {
+    background:#912338;
+    color:white;
+    border-color:#912338;
+
+}
+
+.pp-content .pp-danger {
+    background:white;
+    color:#b91c1c;
+}
+.pp-content .pp-secondary {
+    background:white;
+    color:#475569;
+
+}
+
+.pp-content button:disabled {
+    opacity:.5;cursor:wait;
+}
+.pp-content .pp-error {
+    color:#b91c1c;
+}
