@@ -231,3 +231,46 @@
 
 @media (max-width: 760px) {  .user-dashboard .ud-shell { padding: 28px 16px 40px;}  .user-dashboard .ud-layout { grid-template-columns: minmax(0,1fr)}  .user-dashboard .ud-card { padding: 18px; } }
 @media (max-width: 400px) { .user-dashboard .ud-stats { grid-template-columns: minmax(0,1fr); } .user-dashboard .ud-open { gap: 8px; } }
+
+
+/* Clickable profile picture */
+
+.user-dashboard .ud-avatar {
+    position: relative;
+    border: 2px solid transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.user-dashboard .ud-avatar:hover {
+    border-color: #912338;
+    transform: scale(1.04);
+}
+
+.user-dashboard .ud-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-dashboard .ud-avatar-camera {
+    position: absolute;
+    bottom: -3px;
+    right: -3px;
+    width: 28px;
+    height: 28px;
+    background: #912338;
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-dashboard .ud-avatar-camera svg {
+    width: 14px;
+    height: 14px;
+}
