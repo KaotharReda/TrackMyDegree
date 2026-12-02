@@ -560,3 +560,52 @@
     font-size: calc(14px + 0.5vw);
   }
 }
+
+.custom-navbar .navbar-profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 5px 8px;
+  border-radius: 30px;
+  text-decoration: none;
+  color: white;
+  transition: background-color 0.2s ease;
+}
+
+.custom-navbar .navbar-profile-button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.custom-navbar .navbar-profile-picture {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  transition: transform 0.2s ease;
+}
+
+.custom-navbar .navbar-profile-button:hover
+.navbar-profile-picture {
+  transform: scale(1.07);
+}
+
+.custom-navbar .navbar-profile-button .user-name {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.custom-navbar .navbar-profile-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+@media (max-width: 990px) {
+  .custom-navbar .navbar-profile-picture {
+    width: 48px;
+    height: 48px;
+  }
+}

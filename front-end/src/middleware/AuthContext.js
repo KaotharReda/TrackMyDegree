@@ -3,6 +3,19 @@ import React, {createContext, useEffect, useState} from 'react';
 
 export const AuthContext = createContext();
 
+const pictureEndpoint =
+    `${process.env.REACT_APP_SERVER}/appUser/profile-picture`;
+
+function readImage(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+
 export const AuthProvider = ({children}) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false); 
   const [user, setUser] =  useState(null); 
