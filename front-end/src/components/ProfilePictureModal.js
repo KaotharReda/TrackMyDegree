@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useContext } from 'react';
 import { Camera, X } from 'react-feather';
 import '../css/ProfilePictureModal.css';
+import { AuthContext } from '../middleware/AuthContext';
 
 const endpoint = `${process.env.REACT_APP_SERVER}/appUser/profile-picture`;
 const allowed = ['image/jpeg', 'image/png', 'image/webp'];
@@ -16,37 +17,16 @@ function readImage(blob) {
 }
 
 export default function ProfilePictureModal({ initials }) {
-    const [picture, setPicture] = useState(null);
+    const {profilePicture: picture, setProfilePicture: setPicture, profilePictureLoading: loading, profilePictureError} = useContext(AuthContext);
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const [open, setOpen] = useState(false);
     const [busy, setBusy] = useState(false);
-    const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const dialog = useRef(null);
     const input = useRef(null);
     const avatar = useRef(null);
 
-    useEffect(() => {
-        const abort = new AbortController();
-        async function load() {
-            try {
-                const response = await fetch(endpoint, {
-                    credentials: 'include', signal: abort.signal, cache: 'no-store',
-                });
-                if (response.status === 404) return;
-                if (!response.ok) throw new Error(`Could not load picture (${response.status}).`);
-                const url = await readImage(await response.blob());
-                if (!abort.signal.aborted) setPicture(url);
-            } catch (e) {
-                if (!abort.signal.aborted) setError(e.message);
-            } finally {
-                if (!abort.signal.aborted) setLoading(false);
-            }
-        }
-        load();
-        return () => abort.abort();
-    }, []);
 
     useEffect(() => {
         if (!file) { setPreview(null); return; }
@@ -131,7 +111,7 @@ export default function ProfilePictureModal({ initials }) {
                     {file && <button type="button" className="pp-primary" disabled={busy} onClick={save}>{busy ? 'Saving…' : 'Save picture'}</button>}
                     {picture && !file && <button type="button" className="pp-danger" disabled={busy} onClick={remove}>{busy ? 'Removing…' : 'Remove picture'}</button>}
                     <button type="button" className="pp-secondary" disabled={busy} onClick={close}>Cancel</button>
-                    {error && <p role="alert" className="pp-error">{error}</p>}
+                    {(error || profilePictureError) && (<p role="alert" className="pp-error">{error || profilePictureError}</p>)}
                     <small>JPG, PNG or WebP · Maximum 2 MB</small>
                 </div>
             </dialog>
