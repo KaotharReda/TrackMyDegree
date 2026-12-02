@@ -10,7 +10,7 @@ import logoutIcon from '../icons/logoutIcon.png';
 import logo from '../images/trackmydegreelogo.png'; // Adjust the path to your logo image
 
 const Navbar = () => {
-	const { isLoggedIn, loading, logout, user } = useContext(AuthContext);
+	const { isLoggedIn, loading, logout, user, profilePicture } = useContext(AuthContext);
 	const navigate = useNavigate();
 	const menuRef = useRef(null);
   const location = useLocation();
@@ -134,17 +134,9 @@ const Navbar = () => {
             {(isLoggedIn && user) ? (
               <>
                 <div className="navbar-right-buttons">
-                  <Link to="/user">
-                    <button className="navbar-user">
-                      <img
-                        src={userIcon}
-                        alt="User Icon"
-                        className="user-icon"
-                      />
-                      <span className="user-name">
-                        {user.fullname || 'NULL'}
-                      </span>
-                    </button>
+                  <Link to="/user" className="navbar-user navbar-profile-button" aria-label="Open your profile">
+                    <img src={profilePicture || userIcon} alt="" className={profilePicture ? 'navbar-profile-picture' : 'user-icon'}/>
+                    <span className="user-name">{user.fullname || 'User'} </span>
                   </Link>
                   <Link to="/signin">
                     <button className="navbar-user" onClick={handleLogout}>
