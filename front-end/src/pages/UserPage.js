@@ -6,6 +6,7 @@ import moment from 'moment';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../css/UserPage.css';
 import { motion } from 'framer-motion';
+import CompareTimelinesModal from '../components/CompareTimelinesModal';
 
 // === Updated imports for your custom modal & trash icon ===
 import DeleteModal from '../components/DeleteModal';
@@ -230,10 +231,14 @@ const UserPage = ({ onDataProcessed }) => {
               <section className="ud-card ud-timelines">
                 <div className="ud-section-header">
                   <div><h2>My Timelines</h2><p>View and manage your academic plans.</p></div>
-                  <Link to="/timeline_initial" className="ud-add">+ New timeline</Link>
+                  <div className="ud-timeline-actions">
+                    <CompareTimelinesModal timelines={userTimelines}/>
+                    <Link to="/timeline_initial" className="ud-add">+ New timeline</Link>
+                  </div>
                 </div>
                 {userTimelines.length === 0 ? (
-                    <div className="ud-empty"><h3>No timelines yet</h3><p>Create your first academic plan to get started.</p></div>
+                    <div className="ud-empty"><h3>No timelines yet</h3><p>Create your first academic plan to get
+                      started.</p></div>
                 ) : (
                     <div className="ud-list">
                       {userTimelines.map((obj) => (
